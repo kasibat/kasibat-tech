@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign cat = page.category %}
+{% if cat == 'crypto' %}{% assign cat_label = 'Crypto & Blockchain' %}
+{% elsif cat == 'ai' %}{% assign cat_label = 'AI & AI Agent' %}
+{% elsif cat == 'berita' %}{% assign cat_label = 'Berita Dunia' %}
+{% else %}{% assign cat_label = cat %}{% endif %}
+<article class="article">
+  <p class="article-meta">
+    <span class="badge badge-{{ cat }}">{{ cat_label }}</span>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+    <span class="author">oleh {{ page.author | default: site.author }}</span>
+  </p>
+  <h1>{{ page.title }}</h1>
+  {% if page.cover %}
+  <img class="article-cover" src="{{ '/assets/covers/' | append: page.cover | append: '.jpg' | relative_url }}" alt="{{ page.title }}" />
+  {% endif %}
+  <div class="article-body">
+    {{ content }}
+  </div>
+  {% if page.video and page.video != '' %}
+    {% assign vid = page.video | split: 'v=' | last | split: '&' | first %}
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/{{ vid }}" title="Video terkait" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  {% endif %}
+  {% assign share_url = page.url | absolute_url %}
+  <div class="share-row">
+    <span>Bagikan:</span>
+    <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ share_url | url_encode }}" target="_blank" rel="noopener">X</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text={{ page.title | append: ' ' | append: share_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="back-link"><a href="{{ '/' | relative_url }}">← Kembali ke Beranda</a></p>
+</article>

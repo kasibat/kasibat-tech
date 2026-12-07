@@ -1,0 +1,21 @@
+title: Kasibat Tech
+description: "Belajar teknologi untuk semua generasi: AI, Agent AI, Blockchain, Crypto, Bitcoin, NFT, dan berita dunia. Ditulis oleh kasibat."
+author: kasibat
+lang: id
+url: "https://kasibat.github.io"
+baseurl: "/kasibat-tech"
+markdown: kramdown
+permalink: /artikel/:title/
+timezone: Asia/Jakarta
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      permalink: /artikel/:title/
+
+exclude:
+  - TEMPLATE-artikel.md
+  - README.md

@@ -1,0 +1,31 @@
+---
+layout: default
+title: Beranda
+---
+<section class="hero">
+  <h1>Kasibat Tech</h1>
+  <p>Belajar teknologi untuk semua generasi — AI, Agent AI, Blockchain, Crypto, Bitcoin, NFT, dan berita dunia. Semua artikel ditulis oleh kasibat.</p>
+</section>
+
+<section class="card-grid">
+  {% for post in site.posts %}
+    {% assign cat = post.category %}
+    {% if cat == 'crypto' %}{% assign cat_label = 'Crypto & Blockchain' %}
+    {% elsif cat == 'ai' %}{% assign cat_label = 'AI & AI Agent' %}
+    {% elsif cat == 'berita' %}{% assign cat_label = 'Berita Dunia' %}
+    {% else %}{% assign cat_label = cat %}{% endif %}
+    <article class="card">
+      <a class="card-cover" href="{{ post.url | relative_url }}">
+        <img src="{{ '/assets/covers/' | append: post.cover | append: '.jpg' | relative_url }}" alt="{{ post.title }}" loading="lazy" />
+      </a>
+      <div class="card-body">
+        <p class="card-meta">
+          <span class="badge badge-{{ cat }}">{{ cat_label }}</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+        </p>
+        <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="card-excerpt">{{ post.excerpt }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</section>

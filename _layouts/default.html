@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — Belajar Teknologi untuk Semua Generasi{% endif %}</title>
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines }}{% else %}{{ site.description }}{% endif %}" />
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">Kasibat<span>Tech</span></a>
+      <nav class="main-nav" aria-label="Kolom utama">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>Beranda</a>
+        <a href="{{ '/crypto.html' | relative_url }}"{% if page.url == '/crypto.html' %} class="active"{% endif %}>Crypto &amp; Blockchain</a>
+        <a href="{{ '/ai.html' | relative_url }}"{% if page.url == '/ai.html' %} class="active"{% endif %}>AI &amp; AI Agent</a>
+        <a href="{{ '/berita.html' | relative_url }}"{% if page.url == '/berita.html' %} class="active"{% endif %}>Berita Dunia</a>
+        <div class="dropdown">
+          <button class="dropdown-btn" type="button" aria-haspopup="true">TENTANG SAYA ▾</button>
+          <div class="dropdown-menu">
+            <a href="https://x.com/r_yudi_69" target="_blank" rel="noopener">X — @r_yudi_69</a>
+            <a href="https://www.instagram.com/kasibat69" target="_blank" rel="noopener">Instagram — @kasibat69</a>
+            <a href="https://t.me/kasibat666" target="_blank" rel="noopener">Telegram — @kasibat666</a>
+            <a href="https://github.com/kasibat" target="_blank" rel="noopener">GitHub — kasibat</a>
+            <a href="https://www.reddit.com/user/Cultural_Shake9894/" target="_blank" rel="noopener">Reddit — u/Cultural_Shake9894</a>
+            <span class="dropdown-text">Discord — kasibat69.eth</span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Kasibat Tech</strong> — belajar teknologi untuk semua generasi: AI, Agent AI, Blockchain, Crypto, Bitcoin, NFT, dan berita dunia.</p>
+      <p>Semua artikel ditulis oleh <strong>kasibat</strong>.</p>
+    </div>
+  </footer>
+</body>
+</html>
