@@ -157,6 +157,7 @@ a:hover { text-decoration: underline; }
 .badge-crypto { background: var(--crypto-soft); color: var(--crypto); }
 .badge-ai { background: var(--accent-soft); color: var(--accent); }
 .badge-berita { background: var(--berita-soft); color: var(--berita); }
+.badge-tips { background: #e6f7ee; color: #0d7a43; }
 
 /* Article */
 .article { max-width: 760px; margin: 0 auto; padding: 28px 0 44px; }

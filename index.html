@@ -13,6 +13,7 @@ title: Beranda
     {% if cat == 'crypto' %}{% assign cat_label = 'Crypto & Blockchain' %}
     {% elsif cat == 'ai' %}{% assign cat_label = 'AI & AI Agent' %}
     {% elsif cat == 'berita' %}{% assign cat_label = 'Berita Dunia' %}
+    {% elsif cat == 'tips' %}{% assign cat_label = 'Tips & Trik' %}
     {% else %}{% assign cat_label = cat %}{% endif %}
     <article class="card">
       <a class="card-cover" href="{{ post.url | relative_url }}">

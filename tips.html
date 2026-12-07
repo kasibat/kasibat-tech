@@ -1,0 +1,25 @@
+---
+layout: default
+title: Tips & Trik
+---
+<section class="hero">
+  <h1>Tips &amp; Trik</h1>
+</section>
+<section class="card-grid">
+  {% assign posts = site.posts | where: "category", "tips" %}
+  {% for post in posts %}
+    <article class="card">
+      <a class="card-cover" href="{{ post.url | relative_url }}">
+        <img src="{{ '/assets/covers/' | append: post.cover | append: '.jpg' | relative_url }}" alt="{{ post.title }}" loading="lazy" />
+      </a>
+      <div class="card-body">
+        <p class="card-meta">
+          <span class="badge badge-tips">Tips &amp; Trik</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+        </p>
+        <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="card-excerpt">{{ post.excerpt }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
