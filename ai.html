@@ -6,7 +6,7 @@ title: AI & AI Agent
   <h1>AI & AI Agent</h1>
 </section>
 <section class="card-grid">
-  {% assign posts = site.posts | where: "category", "ai" %}
+  {% assign posts = site.categories.ai %}
   {% for post in posts %}
     <article class="card">
       <a class="card-cover" href="{{ post.url | relative_url }}">

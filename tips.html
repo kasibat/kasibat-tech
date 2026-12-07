@@ -6,7 +6,7 @@ title: Tips & Trik
   <h1>Tips &amp; Trik</h1>
 </section>
 <section class="card-grid">
-  {% assign posts = site.posts | where: "category", "tips" %}
+  {% assign posts = site.categories.tips %}
   {% for post in posts %}
     <article class="card">
       <a class="card-cover" href="{{ post.url | relative_url }}">
