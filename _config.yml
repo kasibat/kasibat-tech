@@ -5,7 +5,6 @@ lang: id
 url: "https://kasibat.github.io"
 baseurl: "/kasibat-tech"
 markdown: kramdown
-permalink: /artikel/:title/
 timezone: Asia/Jakarta
 
 defaults:
